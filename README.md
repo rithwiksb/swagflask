@@ -240,56 +240,6 @@ pip install -e ".[dev]"
 pytest
 ```
 
-## 📝 Publishing to PyPI
-
-### Prerequisites
-
-1. Create accounts on [PyPI](https://pypi.org/) and [TestPyPI](https://test.pypi.org/)
-2. Install build tools:
-
-```bash
-pip install build twine
-```
-
-### Build the Package
-
-```bash
-# Clean previous builds
-rm -rf build/ dist/ *.egg-info
-
-# Build the package
-python -m build
-```
-
-This creates two files in `dist/`:
-- `swagflask-0.1.0.tar.gz` (source distribution)
-- `swagflask-0.1.0-py3-none-any.whl` (wheel distribution)
-
-### Test on TestPyPI (Recommended)
-
-```bash
-# Upload to TestPyPI
-python -m twine upload --repository testpypi dist/*
-
-# Install from TestPyPI to test
-pip install --index-url https://test.pypi.org/simple/ swagflask
-```
-
-### Publish to PyPI
-
-```bash
-# Upload to PyPI
-python -m twine upload dist/*
-```
-
-### Post-Publishing
-
-After publishing, you can install your package with:
-
-```bash
-pip install swagflask
-```
-
 ## 🤝 Contributing
 
 Contributions are welcome! Here are some ways you can contribute:
