@@ -116,7 +116,7 @@ def get_user(user_id):
     return jsonify({'id': user_id, 'name': 'John Doe'})
 ```
 
-#### POST endpoints with request body:
+#### POST endpoints with request body and auto-filled examples:
 
 ```python
 @app.route('/users', methods=['POST'])
@@ -126,14 +126,19 @@ def get_user(user_id):
         'required': True,
         'content': {
             'application/json': {
-                'schema': {
-                    'type': 'object',
-                    'required': ['name', 'email'],
-                    'properties': {
+                'schema': SwaggerUI.schema(
+                    properties={
                         'name': {'type': 'string', 'example': 'John Doe'},
-                        'email': {'type': 'string', 'format': 'email'}
+                        'email': {'type': 'string', 'format': 'email', 'example': 'john@example.com'},
+                        'age': {'type': 'integer', 'example': 30}
+                    },
+                    required=['name', 'email'],
+                    example={
+                        'name': 'John Doe',
+                        'email': 'john@example.com',
+                        'age': 30
                     }
-                }
+                )
             }
         }
     },
@@ -147,6 +152,8 @@ def create_user():
     # Your code here
     return jsonify(data), 201
 ```
+
+The `SwaggerUI.schema()` helper makes it easy to define schemas with examples that auto-fill in Swagger UI, just like FastAPI!
 
 #### Auto-documentation (without decorator):
 

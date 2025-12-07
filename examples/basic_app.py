@@ -113,14 +113,19 @@ def get_user(user_id):
         'required': True,
         'content': {
             'application/json': {
-                'schema': {
-                    'type': 'object',
-                    'required': ['name', 'email'],
-                    'properties': {
-                        'name': {'type': 'string', 'example': 'John Doe'},
-                        'email': {'type': 'string', 'format': 'email', 'example': 'john@example.com'}
+                'schema': SwaggerUI.schema(
+                    properties={
+                        'name': {'type': 'string', 'description': 'User full name', 'example': 'John Doe'},
+                        'email': {'type': 'string', 'format': 'email', 'description': 'User email address', 'example': 'john@example.com'},
+                        'age': {'type': 'integer', 'description': 'User age', 'example': 30}
+                    },
+                    required=['name', 'email'],
+                    example={
+                        'name': 'John Doe',
+                        'email': 'john@example.com',
+                        'age': 30
                     }
-                }
+                )
             }
         }
     },
@@ -129,14 +134,20 @@ def get_user(user_id):
             'description': 'User created successfully',
             'content': {
                 'application/json': {
-                    'schema': {
-                        'type': 'object',
-                        'properties': {
-                            'id': {'type': 'integer'},
-                            'name': {'type': 'string'},
-                            'email': {'type': 'string'}
+                    'schema': SwaggerUI.schema(
+                        properties={
+                            'id': {'type': 'integer', 'example': 3},
+                            'name': {'type': 'string', 'example': 'John Doe'},
+                            'email': {'type': 'string', 'example': 'john@example.com'},
+                            'age': {'type': 'integer', 'example': 30}
+                        },
+                        example={
+                            'id': 3,
+                            'name': 'John Doe',
+                            'email': 'john@example.com',
+                            'age': 30
                         }
-                    }
+                    )
                 }
             }
         },
@@ -156,7 +167,8 @@ def create_user():
     new_user = {
         'id': 3,
         'name': data['name'],
-        'email': data['email']
+        'email': data['email'],
+        'age': data.get('age')
     }
     
     return jsonify(new_user), 201

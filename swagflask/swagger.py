@@ -120,6 +120,42 @@ class SwaggerUI:
             return func
         return decorator
     
+    @staticmethod
+    def schema(schema_type: str = "object", properties: Dict[str, Any] = None, 
+               required: List[str] = None, example: Dict[str, Any] = None) -> Dict[str, Any]:
+        """
+        Helper method to create a JSON schema with examples for request/response bodies.
+        
+        Args:
+            schema_type: Type of schema (default: "object")
+            properties: Dictionary of property definitions with types and examples
+            required: List of required field names
+            example: Complete example object to show in Swagger UI
+            
+        Example:
+            schema = SwaggerUI.schema(
+                properties={
+                    'name': {'type': 'string', 'example': 'John Doe'},
+                    'email': {'type': 'string', 'format': 'email', 'example': 'john@example.com'},
+                    'age': {'type': 'integer', 'example': 30}
+                },
+                required=['name', 'email'],
+                example={'name': 'John Doe', 'email': 'john@example.com', 'age': 30}
+            )
+        """
+        schema_def: Dict[str, Any] = {'type': schema_type}
+        
+        if properties:
+            schema_def['properties'] = properties
+        
+        if required:
+            schema_def['required'] = required
+        
+        if example:
+            schema_def['example'] = example
+        
+        return schema_def
+    
     def _generate_openapi_spec(self) -> Dict[str, Any]:
         """Generate OpenAPI 3.0 specification from Flask routes."""
         paths = {}
@@ -164,6 +200,9 @@ class SwaggerUI:
                 "description": self.description,
             },
             "paths": paths,
+            "components": {
+                "schemas": {}
+            }
         }
     
     def _flask_route_to_openapi_path(self, flask_path: str) -> str:
@@ -257,6 +296,10 @@ class SwaggerUI:
                 url: "{self.openapi_url}",
                 dom_id: '#swagger-ui',
                 deepLinking: true,
+                defaultModelsExpandDepth: 1,
+                defaultModelExpandDepth: 1,
+                displayRequestDuration: true,
+                tryItOutEnabled: true,
                 presets: [
                     SwaggerUIBundle.presets.apis,
                     SwaggerUIStandalonePreset
