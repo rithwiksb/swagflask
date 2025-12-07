@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "swagflask"
-version = "0.1.0"
+version = "0.2.0"
 description = "Swagger UI for Flask - Automatically configure Swagger UI for Flask applications, just like FastAPI's /docs endpoint"
 readme = "README.md"
 authors = [
